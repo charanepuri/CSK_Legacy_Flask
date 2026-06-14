@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+    <section class="page-banner">
+
+        <div class="container text-center">
+
+            <h1>CSK Seasons</h1>
+
+            <p>
+                Journey through every IPL season.
+            </p>
+
+        </div>
+
+    </section>
+
+    <section class="seasons-page">
+
+        <div class="container">
+
+            <div class="table-responsive">
+
+                <table class="table season-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Year</th>
+                            <th>Position</th>
+                            <th>Captain</th>
+                            <th>Result</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for season in seasons %}
+
+                            <tr class="
+                                {% if season['result'] == 'Champions' %}
+                                    champions-row
+                                {% elif season['result'] == 'Runners-up' %}
+                                    runnersup-row
+                                {% elif season['result'] == 'Semi-finalists' %}
+                                    semifinal-row
+                                {% elif season['result'] == 'Playoffs' %}
+                                    playoffs-row
+                                {% elif season['result'] == 'League Stage' %}
+                                    league-row
+                                {% elif season['result'] == 'Suspended' %}
+                                    suspended-row
+                                {% endif %}
+                            ">
+
+                                <td class="year-cell">
+
+                                    {{ season['year'] }}
+
+                                </td>
+
+                                <td class="position-cell">
+
+                                    {{ season['position'] }}
+
+                                </td>
+
+                                <td class="captain-cell">
+
+                                    {{ season['captain'] }}
+
+                                </td>
+
+                                <td class="result-cell">
+
+                                    {% if season['result'] == 'Champions' %}
+
+                                        🏆 Champions
+
+                                    {% elif season['result'] == 'Suspended' %}
+
+                                        ❌ Suspended
+
+                                    {% elif season['result'] == 'Runners-up' %}
+
+                                        🥈 Runners-up
+
+                                    {% elif season['result'] == 'Semi-finalists' %}
+
+                                        🏅 Semi-finalists
+
+                                    {% else %}
+
+                                        {{ season['result'] }}
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+{% endblock %}

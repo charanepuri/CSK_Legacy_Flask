@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+    <section class="page-banner">
+
+        <div class="container text-center">
+
+            <h1>Iconic Matches</h1>
+
+            <p>
+                Relive the unforgettable moments of CSK.
+            </p>
+
+        </div>
+
+    </section>
+
+    <section class="matches-page">
+
+        <div class="container">
+
+            {% for match in matches %}
+
+                <div class="match-card">
+
+                    <div class="match-year">
+                        {{ match['year'] }}
+                    </div>
+
+                    <div class="match-content">
+
+                        <h3>
+                            CSK vs {{ match['opponent'] }}
+                        </h3>
+
+                        <p>
+                            <strong>Venue:</strong>
+                            {{ match['venue'] }}
+                        </p>
+
+                        <p>
+                            <strong>Result:</strong>
+                            {{ match['result'] }}
+                        </p>
+
+                        <p>
+                            {{ match['highlight'] }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+{% endblock %}

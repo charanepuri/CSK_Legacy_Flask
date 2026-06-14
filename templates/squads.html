@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+    <!-- Banner Section -->
+
+    <section class="page-banner">
+
+        <div class="container text-center">
+
+            <h1>CSK Squads</h1>
+
+            <p>
+                Chennai Super Kings Squad Archive 💛
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Squads Section -->
+
+    <section class="squads-section">
+
+        <div class="squad-container">
+
+            <!-- Year Filter -->
+
+            <div class="year-navigation">
+
+                {% for year in squads_by_year.keys()|sort(reverse=True) %}
+
+                    <button class="year-btn" onclick="showSquad('{{ year }}')">
+
+                        {{ year }}
+
+                    </button>
+
+                {% endfor %}
+
+            </div>
+
+            <!-- Squad Cards -->
+
+            {% for year, players in squads_by_year.items() %}
+
+                <div class="squad-year-card squad-card" id="year{{ year }}" {% if year != 2026 %} style="display:none;" {% endif %}>
+
+                    <h2>
+
+                        🦁 CSK Squad {{ year }}
+
+                        {% if year in [2010, 2011, 2018, 2021, 2023] %}
+
+                            <span class="champion-badge">
+
+                                🏆 Champions
+
+                            </span>
+
+                        {% endif %}
+
+                    </h2>
+
+                    <div class="squad-meta">
+
+                        <span class="captain-tag">
+
+                            👑 Captain:
+                            {{ squad_info[year]['captain'] }}
+
+                        </span>
+
+                        <span class="result-tag">
+
+                            {{ squad_info[year]['result'] }}
+
+                        </span>
+
+                        <span class="player-count">
+
+                            👥 {{ players|length }} Players
+
+                        </span>
+
+                    </div>
+
+                    <div class="players-grid">
+
+                        {% if players|length == 1 and players[0] == "Team Suspended" %}
+
+                            <div class="suspended-card">
+
+                                🚫 Chennai Super Kings was suspended during this season.
+
+                            </div>
+
+                        {% else %}
+
+                            {% for player in players %}
+
+                                <div class="player-chip">
+
+                                    {{ player }}
+
+                                </div>
+
+                            {% endfor %}
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+{% endblock %}
