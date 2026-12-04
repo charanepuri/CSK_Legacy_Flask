@@ -1,5 +1,7 @@
 {% extends 'base.html' %}
 
+{% block title %}CSK Gallery | CSK Legacy{% endblock %}
+
 {% block content %}
 
     <section class="page-banner">
@@ -28,7 +30,12 @@
 
                         <div class="gallery-card">
 
-                            <img src="{{ url_for('static', filename='images/gallery/' + item['image']) }}" alt="{{ item['title'] }}">
+                            <img
+                                src="{{ url_for('static', filename='images/gallery/' + item['image']) }}"
+                                alt="{{ item['title'] }}"
+                                class="previewable-img"
+                                data-title="{{ item['title'] }} — {{ item['category'] }}"
+                            >
 
                             <div class="gallery-info">
 

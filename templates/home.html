@@ -8,7 +8,7 @@
 
         <div class="overlay"></div>
 
-        <div class="container hero-content">
+        <div class="container hero-content text-center">
 
             <h1 class="hero-title">
                 WHISTLE PODU!
@@ -18,7 +18,7 @@
                 More Than A Team, An Emotion.
             </p>
 
-            <a href="#" class="btn hero-btn">
+            <a href="#achievements" class="btn hero-btn">
                 Explore Legacy
             </a>
 
@@ -27,7 +27,7 @@
     </section>
 
     <!-- Stats Strip Section -->
-    
+
     <section class="stats-strip">
 
         <div class="container">
@@ -35,7 +35,7 @@
             <div class="row text-center">
 
                 <div class="col">
-                    <h3>5</h3>
+                    <h3>{{ total_titles }}</h3>
                     <p>IPL Titles</p>
                 </div>
 
@@ -67,7 +67,7 @@
 
     <!-- Achievements Section -->
 
-    <section class="achievements-section reveal">
+    <section id="achievements" class="achievements-section reveal">
 
         <div class="container">
 
@@ -80,7 +80,7 @@
 
                 <div class="col-md-6 col-lg">
                     <div class="achievement-card">
-                        <h3 class="counter" data-target="5">0</h3>           
+                        <h3 class="counter" data-target="{{ total_titles }}">0</h3>
                         <p>IPL Titles</p>
                     </div>
                 </div>
@@ -94,15 +94,15 @@
 
                 <div class="col-md-6 col-lg">
                     <div class="achievement-card">
-                        <h3 class="counter" data-target="12">0</h3>
-                        <p>Playoffs</p>
+                        <h3 class="counter" data-target="{{ total_legends }}">0</h3>
+                        <p>Club Legends</p>
                     </div>
                 </div>
 
                 <div class="col-md-6 col-lg">
                     <div class="achievement-card">
-                        <h3 class="counter" data-target="10">0</h3>
-                        <p>Finals</p>
+                        <h3 class="counter" data-target="{{ total_matches }}">0</h3>
+                        <p>Iconic Matches</p>
                     </div>
                 </div>
 
@@ -128,12 +128,12 @@
                 {% for player in legends %}
 
                     <div class="col-md-6 col-lg-3">
-                        
+
                         <a href="{{ url_for('legend_detail', legend_id=player['id']) }}" class="legend-link">
-                            
+
                             <div class="legend-card">
 
-                                <img src="{{ url_for('static', filename='images/players/' + player['image'] ) }}" alt="{{ player['name'] }}">
+                                <img src="{{ url_for('static', filename='images/players/' + player['image']) }}" alt="{{ player['name'] }}">
 
                                 <div class="legend-info">
 
@@ -152,7 +152,7 @@
                                 </div>
 
                             </div>
-                            
+
                         </a>
 
                     </div>
@@ -182,7 +182,7 @@
                     <div class="timeline-year">2010</div>
                     <div class="timeline-content">
                         <h4>First IPL Title</h4>
-                        <p style="color: #ddd; line-height: 1.7;">CSK defeated Mumbai Indians to lift their maiden IPL trophy.</p>
+                        <p class="timeline-text">CSK defeated Mumbai Indians to lift their maiden IPL trophy.</p>
                     </div>
                 </div>
 
@@ -190,7 +190,7 @@
                     <div class="timeline-year">2011</div>
                     <div class="timeline-content">
                         <h4>Back-to-Back Champions</h4>
-                        <p style="color: #ddd; line-height: 1.7;">CSK became the first team to successfully defend an IPL title.</p>
+                        <p class="timeline-text">CSK became the first team to successfully defend an IPL title.</p>
                     </div>
                 </div>
 
@@ -198,7 +198,7 @@
                     <div class="timeline-year">2018</div>
                     <div class="timeline-content">
                         <h4>The Comeback Season</h4>
-                        <p style="color: #ddd; line-height: 1.7;">Returned after suspension and immediately won the championship.</p>
+                        <p class="timeline-text">Returned after suspension and immediately won the championship.</p>
                     </div>
                 </div>
 
@@ -206,7 +206,7 @@
                     <div class="timeline-year">2021</div>
                     <div class="timeline-content">
                         <h4>Fourth Crown</h4>
-                        <p style="color: #ddd; line-height: 1.7;">CSK dominated the season and lifted another trophy.</p>
+                        <p class="timeline-text">CSK dominated the season and lifted another trophy.</p>
                     </div>
                 </div>
 
@@ -214,7 +214,7 @@
                     <div class="timeline-year">2023</div>
                     <div class="timeline-content">
                         <h4>Historic Fifth Title</h4>
-                        <p style="color: #ddd; line-height: 1.7;">Jadeja's final-over heroics delivered the fifth IPL championship.</p>
+                        <p class="timeline-text">Jadeja's final-over heroics delivered the fifth IPL championship.</p>
                     </div>
                 </div>
 
@@ -314,7 +314,7 @@
     </section>
 
     <!-- Gallery Section -->
-    
+
     <section class="gallery-preview reveal">
 
         <div class="container">
@@ -326,85 +326,23 @@
 
             <div class="row g-4 mt-4">
 
-                <div class="col-md-3" style="cursor:pointer">
-                    <img src="{{ url_for('static', filename='images/gallery/gallery1.jpg') }}" class="gallery-img" alt="Gallery Image 1">
-                </div>
+                {% for i in range(1, 21) %}
+                    <div class="col-md-3">
+                        <img
+                            src="{{ url_for('static', filename='images/gallery/gallery' ~ i ~ '.jpg') }}"
+                            class="gallery-img previewable-img"
+                            alt="CSK Gallery Moment {{ i }}"
+                            data-title="CSK Iconic Moment #{{ i }}"
+                        >
+                    </div>
+                {% endfor %}
 
-                <div class="col-md-3" style="cursor:pointer">
-                    <img src="{{ url_for('static', filename='images/gallery/gallery2.jpg') }}" class="gallery-img" alt="Gallery Image 2">
-                </div>
+            </div>
 
-                <div class="col-md-3" style="cursor:pointer">
-                    <img src="{{ url_for('static', filename='images/gallery/gallery3.jpg') }}" class="gallery-img" alt="Gallery Image 3">
-                </div>
-
-                <div class="col-md-3" style="cursor:pointer">
-                    <img src="{{ url_for('static', filename='images/gallery/gallery4.jpg') }}" class="gallery-img" alt="Gallery Image 4">
-                </div>
-
-                <div class="col-md-3" style="cursor:pointer">
-                    <img src="{{ url_for('static', filename='images/gallery/gallery5.jpg') }}" class="gallery-img" alt="Gallery Image 4">
-                </div>
-
-                <div class="col-md-3" style="cursor:pointer">
-                    <img src="{{ url_for('static', filename='images/gallery/gallery6.jpg') }}" class="gallery-img" alt="Gallery Image 4">
-                </div>
-
-                <div class="col-md-3" style="cursor:pointer">
-                    <img src="{{ url_for('static', filename='images/gallery/gallery7.jpg') }}" class="gallery-img" alt="Gallery Image 4">
-                </div>
-
-                <div class="col-md-3" style="cursor:pointer">
-                    <img src="{{ url_for('static', filename='images/gallery/gallery8.jpg') }}" class="gallery-img" alt="Gallery Image 4">
-                </div>
-
-                <div class="col-md-3" style="cursor:pointer">
-                    <img src="{{ url_for('static', filename='images/gallery/gallery9.jpg') }}" class="gallery-img" alt="Gallery Image 4">
-                </div>
-
-                <div class="col-md-3" style="cursor:pointer">
-                    <img src="{{ url_for('static', filename='images/gallery/gallery10.jpg') }}" class="gallery-img" alt="Gallery Image 4">
-                </div>
-
-                <div class="col-md-3" style="cursor:pointer">
-                    <img src="{{ url_for('static', filename='images/gallery/gallery11.jpg') }}" class="gallery-img" alt="Gallery Image 4">
-                </div>
-
-                <div class="col-md-3" style="cursor:pointer">
-                    <img src="{{ url_for('static', filename='images/gallery/gallery12.jpg') }}" class="gallery-img" alt="Gallery Image 4">
-                </div>
-
-                <div class="col-md-3" style="cursor:pointer">
-                    <img src="{{ url_for('static', filename='images/gallery/gallery13.jpg') }}" class="gallery-img" alt="Gallery Image 4">
-                </div>
-
-                <div class="col-md-3" style="cursor:pointer">
-                    <img src="{{ url_for('static', filename='images/gallery/gallery14.jpg') }}" class="gallery-img" alt="Gallery Image 4">
-                </div>
-
-                <div class="col-md-3" style="cursor:pointer">
-                    <img src="{{ url_for('static', filename='images/gallery/gallery15.jpg') }}" class="gallery-img" alt="Gallery Image 4">
-                </div>
-
-                <div class="col-md-3" style="cursor:pointer">
-                    <img src="{{ url_for('static', filename='images/gallery/gallery16.jpg') }}" class="gallery-img" alt="Gallery Image 4">
-                </div>
-
-                 <div class="col-md-3" style="cursor:pointer">
-                    <img src="{{ url_for('static', filename='images/gallery/gallery17.jpg') }}" class="gallery-img" alt="Gallery Image 4">
-                </div>
-
-                 <div class="col-md-3" style="cursor:pointer">
-                    <img src="{{ url_for('static', filename='images/gallery/gallery18.jpg') }}" class="gallery-img" alt="Gallery Image 4">
-                </div>
-
-                 <div class="col-md-3" style="cursor:pointer">
-                    <img src="{{ url_for('static', filename='images/gallery/gallery19.jpg') }}" class="gallery-img" alt="Gallery Image 4">
-                </div>
-
-                 <div class="col-md-3" style="cursor:pointer">
-                    <img src="{{ url_for('static', filename='images/gallery/gallery20.jpg') }}" class="gallery-img" alt="Gallery Image 4">
-                </div>
+            <div class="text-center mt-5">
+                <a href="{{ url_for('gallery') }}" class="btn hero-btn">
+                    View Full Gallery
+                </a>
             </div>
 
         </div>
@@ -470,11 +408,11 @@
 
                 </div>
 
-                <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+                <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev" aria-label="Previous testimonial">
                     <span class="carousel-control-prev-icon"></span>
                 </button>
 
-                <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+                <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next" aria-label="Next testimonial">
                     <span class="carousel-control-next-icon"></span>
                 </button>
 

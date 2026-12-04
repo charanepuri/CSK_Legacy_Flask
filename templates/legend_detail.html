@@ -1,30 +1,39 @@
 {% extends 'base.html' %}
 
-{% block content %}
-<!-- <a href="{{ url_for('legends') }}" class="back-btn">← Back to Legends</a> -->
+{% block title %}{{ legend['name'] }} | CSK Legacy{% endblock %}
 
-<section class="legend-profile">
+{% block content %}
+
+<section class="legend-detail-page">
 
     <div class="container">
 
         <div class="profile-card">
 
-            <img src="{{ url_for('static',filename='images/players/' + legend['image']) }}">
+            <img src="{{ url_for('static', filename='images/players/' + legend['image']) }}" alt="{{ legend['name'] }}">
 
             <h1>{{ legend['name'] }}</h1>
 
             <h3>{{ legend['role'] }}</h3>
 
-            <p>
+            <p class="legend-years">
                 {{ legend['years'] }}
             </p>
 
-            <p>
+            {% if legend['achievement'] %}
+                <p>
+                    <span class="role-badge">{{ legend['achievement'] }}</span>
+                </p>
+            {% endif %}
+
+            <p class="legend-bio">
                 {{ legend['description'] }}
             </p>
 
             <a href="{{ url_for('legends') }}" class="back-btn">← Back to Legends</a>
+
         </div>
+
     </div>
 
 </section>

@@ -1,15 +1,16 @@
-# clear_squads.py
-
+import os
 import sqlite3
 
-conn = sqlite3.connect("csk.db")
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DB_PATH = os.path.join(BASE_DIR, "csk.db")
 
+conn = sqlite3.connect(DB_PATH)
 cursor = conn.cursor()
 
 cursor.execute("DELETE FROM squads")
+cursor.execute("DELETE FROM sqlite_sequence WHERE name = 'squads'")
 
 conn.commit()
-
 conn.close()
 
 print("Squads Table Cleared!")

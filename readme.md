@@ -52,7 +52,7 @@ This website was created as a portfolio project to demonstrate full-stack web de
 
 ### 👥 Squad Archive
 
-- Season-wise squad lists (2008–2025)
+- Season-wise squad lists (2008–2026)
 - Dynamic filtering by year
 - Player archive system
 
@@ -112,6 +112,7 @@ This website was created as a portfolio project to demonstrate full-stack web de
 csk-legacy/
 │
 ├── app.py
+├── database.py
 ├── csk.db
 ├── requirements.txt
 ├── runtime.txt
@@ -123,8 +124,10 @@ csk-legacy/
 │   └── images/
 │
 ├── templates/
+│   ├── includes/
+│   │   ├── navbar.html
+│   │   └── footer.html
 │   ├── base.html
-│   ├── footer.html
 │   ├── home.html
 │   ├── history.html
 │   ├── legends.html
@@ -135,7 +138,9 @@ csk-legacy/
 │   ├── squads.html
 │   ├── gallery.html
 │   ├── fan_zone.html
-│   └── about.html
+│   ├── about.html
+│   ├── 404.html
+│   └── 500.html
 │
 └── database_scripts/
 ```
@@ -153,7 +158,7 @@ git clone https://github.com/charanepuri/CSK_Legacy_Flask.git
 ### Navigate Into Project
 
 ```bash
-cd csk-legacy-flask
+cd CSK_Legacy_Flask
 ```
 
 ### Create Virtual Environment

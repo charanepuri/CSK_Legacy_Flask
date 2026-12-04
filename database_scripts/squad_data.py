@@ -76,7 +76,7 @@ squads = [
 (2010, "Michael Hussey"),
 (2010, "George Bailey"),
 (2010, "Arun Karthik"),
-(2010, "Srikkanth Anirudha"),
+(2010, "Anirudha Srikkanth"),
 (2010, "Abhinav Mukund"),
 (2010, "Albie Morkel"),
 (2010, "Jacob Oram"),
@@ -107,7 +107,7 @@ squads = [
 (2011, "Michael Hussey"),
 (2011, "Faf du Plessis"),
 (2011, "George Bailey"),
-(2011, "Srikkanth Anirudha"),
+(2011, "Anirudha Srikkanth"),
 (2011, "Abhinav Mukund"),
 (2011, "K. Vasudevadas"),
 (2011, "Albie Morkel"),
@@ -136,7 +136,7 @@ squads = [
 (2012, "Faf du Plessis"),
 (2012, "Subramaniam Badrinath"),
 (2012, "Wriddhiman Saha"),
-(2012, "Srikkanth Anirudha"),
+(2012, "Anirudha Srikkanth"),
 (2012, "Abhinav Mukund"),
 (2012, "George Bailey"),
 (2012, "Albie Morkel"),
@@ -153,7 +153,7 @@ squads = [
 (2012, "Yo Mahesh"),
 (2012, "Sudeep Tyagi"),
 (2012, "Ganapathi Vignesh"),
-(2012, "Kuthethurshri Vasudevadas"),
+(2012, "K. Vasudevadas"),
 
 # ======================
 # 2013
@@ -208,7 +208,6 @@ squads = [
 (2014, "John Hastings"),
 (2014, "Matt Henry"),
 (2014, "Ben Laughlin"),
-(2014, "Eric Simons"),
 (2014, "Krishnakant Upadhyay"),
 (2014, "Shadab Jakati"),
 
@@ -245,14 +244,14 @@ squads = [
 # CSK Suspended
 # ======================
 
-# No squad
+(2016, "Team Suspended"),
 
 # ======================
 # 2017
 # CSK Suspended
 # ======================
 
-# No squad
+(2017, "Team Suspended"),
 
 # ======================
 # 2018
@@ -276,7 +275,7 @@ squads = [
 (2018, "Dhruv Shorey"),
 (2018, "N. Jagadeesan"),
 (2018, "Monu Kumar"),
-(2018, "K. M. Asif"),
+(2018, "KM Asif"),
 (2018, "Lungi Ngidi"),
 (2018, "David Willey"),
 (2018, "Mark Wood"),
@@ -305,7 +304,7 @@ squads = [
 (2019, "Dhruv Shorey"),
 (2019, "N. Jagadeesan"),
 (2019, "Monu Kumar"),
-(2019, "K. M. Asif"),
+(2019, "KM Asif"),
 (2019, "Mitchell Santner"),
 (2019, "David Willey"),
 (2019, "Mohit Sharma"),
@@ -394,9 +393,9 @@ squads = [
 (2022, "Simarjeet Singh"),
 (2022, "KM Asif"),
 (2022, "Chris Jordan"),
-(2022, "Bhagath Varma"),
+(2022, "K. Bhagath Varma"),
 (2022, "N. Jagadeesan"),
-(2022, "Hari Nishaanth"),
+(2022, "C. Hari Nishanth"),
 (2022, "Prashant Solanki"),
 (2022, "Subhranshu Senapati"),
 
@@ -424,7 +423,7 @@ squads = [
 (2023, "Simarjeet Singh"),
 (2023, "Prashant Solanki"),
 (2023, "Ajay Mandal"),
-(2023, "Bhagath Varma"),
+(2023, "K. Bhagath Varma"),
 (2023, "Shaik Rasheed"),
 (2023, "Nishant Sindhu"),
 (2023, "Subhranshu Senapati"),

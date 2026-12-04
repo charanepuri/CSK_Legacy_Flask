@@ -1,5 +1,7 @@
 {% extends 'base.html' %}
 
+{% block title %}CSK Stats | CSK Legacy{% endblock %}
+
 {% block content %}
 
     <section class="page-banner">
@@ -18,15 +20,65 @@
 
     <section class="stats-dashboard">
 
-        <section class="records-section">
+        <div class="container">
 
-            <h2 class="section-title">🦁 CSK At A Glance</h2>
+            <div class="glance-section mb-5">
 
-            <p class="stats-note">
-                Statistics based on IPL records up to the 2026 season.
-            </p>
+                <h2 class="section-title">🦁 CSK At A Glance</h2>
 
-            <div class="container">
+                <p class="stats-note">
+                    Database summary and IPL records up to the 2026 season.
+                </p>
+
+                <div class="row g-4 mt-2">
+
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="dashboard-card">
+                            <h2>{{ total_seasons }}</h2>
+                            <p>Seasons</p>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="dashboard-card">
+                            <h2>{{ total_titles }}</h2>
+                            <p>IPL Titles</p>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="dashboard-card">
+                            <h2>{{ runner_ups }}</h2>
+                            <p>Runners-up</p>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="dashboard-card">
+                            <h2>{{ league_stage }}</h2>
+                            <p>League Stage</p>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="dashboard-card">
+                            <h2>{{ total_legends }}</h2>
+                            <p>Legends</p>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="dashboard-card">
+                            <h2>{{ total_matches }}</h2>
+                            <p>Iconic Matches</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="records-section mb-5">
 
                 <h2 class="section-title">
                     CSK Records
@@ -35,11 +87,11 @@
                 <div class="records-grid">
 
                     <div class="record-item">
-                        Team Debut :: 2008
+                        Team Debut : 2008
                     </div>
 
                     <div class="record-item">
-                        IPL Titles : 5
+                        IPL Titles : {{ total_titles }}
                     </div>
 
                     <div class="record-item">
@@ -47,7 +99,7 @@
                     </div>
 
                     <div class="record-item">
-                        🥈 Runner-Up Finishes : 5
+                        🥈 Runner-Up Finishes : {{ runner_ups }}
                     </div>
 
                     <div class="record-item">
@@ -91,11 +143,11 @@
                     </div>
 
                     <div class="record-item">
-                        Highest Successful Chase : 206(vs RCB, 2012)
+                        Highest Successful Chase : 206 (vs RCB, 2012)
                     </div>
 
                     <div class="record-item">
-                        Lowest Total Defended : 116/9(vs Punjab Kings, 2009)
+                        Lowest Total Defended : 116/9 (vs Punjab Kings, 2009)
                     </div>
 
                     <div class="record-item">
@@ -103,28 +155,22 @@
                     </div>
 
                     <div class="record-item">
-                        Biggest Win (Wickets) : 10 wickets(vs Punjab Kings, 2013,2020)
+                        Biggest Win (Wickets) : 10 wickets (vs Punjab Kings, 2013, 2020)
                     </div>
 
                     <div class="record-item">
-                        Most Successfull Captain : MS Dhoni
+                        Most Successful Captain : MS Dhoni
                     </div>
 
                     <div class="record-item">
-                        2nd Most Successfull Captain : Ruturaj Gaikwad
+                        2nd Most Successful Captain : Ruturaj Gaikwad
                     </div>
 
                 </div>
 
             </div>
 
-        </section>
-
-        <br><br><br>
-
-        <section class="captaincy-section">
-
-            <div class="container">
+            <div class="captaincy-section mb-5">
 
                 <h2 class="section-title">
                     👑 Captaincy Records
@@ -176,13 +222,7 @@
 
             </div>
 
-        </section>
-
-        <br><br><br>
-
-        <section class="all-time-legends">
-
-            <div class="container">
+            <div class="all-time-legends">
 
                 <h2 class="section-title">
                     🏆 All-Time CSK Legends
@@ -248,7 +288,7 @@
 
             </div>
 
-        </section>
+        </div>
 
     </section>
 

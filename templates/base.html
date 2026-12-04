@@ -9,50 +9,51 @@
     <meta name="description" content="CSK Legacy - A tribute website celebrating the history, legends, achievements and unforgettable moments of Chennai Super Kings.">
     <meta name="keywords" content="CSK, Chennai Super Kings, IPL, MS Dhoni, Cricket, Flask Project">
     <meta name="author" content="Charan Teja">
-    
-    <title>CSK Legacy</title>
+
+    <title>{% block title %}CSK Legacy{% endblock %}</title>
 
     <link rel="icon" href="{{ url_for('static', filename='images/favicon.ico') }}">
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 
 </head>
 
 <body>
-    
+
     {% include 'includes/navbar.html' %}
 
     {% block content %}
     {% endblock %}
 
     {% include 'includes/footer.html' %}
-    
-    <button id="topBtn">↑</button>
 
-    <script>
-        function showSquad(year) {
-            const squads = document.querySelectorAll('.squad-card');
-            squads.forEach(card => {
-                card.style.display = 'none';
-            });
-            
-            document.getElementById('year' + year).style.display = 'block';
-            
-            document.querySelectorAll('.year-btn').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            
-            event.target.classList.add('active');
-        }
-    </script>
-    
+    <button id="topBtn" type="button" aria-label="Scroll to top">↑</button>
+
+    <div class="modal fade" id="imagePreviewModal" tabindex="-1" aria-labelledby="imagePreviewLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content bg-dark text-white border-warning">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title text-warning" id="imagePreviewLabel">CSK Gallery</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center p-2">
+                    <img id="imagePreviewSrc" src="" alt="" class="img-fluid rounded">
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
-
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+    {% block scripts %}
+    {% endblock %}
 
 </body>
 </html>

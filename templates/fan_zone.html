@@ -1,5 +1,7 @@
 {% extends 'base.html' %}
 
+{% block title %}Fan Zone | CSK Legacy{% endblock %}
+
 {% block content %}
 
     <section class="fan-zone-banner">
@@ -182,6 +184,13 @@
                 💛 Voices of the Yellow Army
             </h2>
 
+            {% for story in fan_stories %}
+                <div class="testimonial-box">
+                    <p>"{{ story['message'] }}"</p>
+                    <small class="story-author">— {{ story['name'] }}</small>
+                </div>
+            {% endfor %}
+
             <div class="testimonial-box">
                 <p>
                     "I've supported CSK since 2008. Through every win, loss, suspension, and comeback, my loyalty has never changed."
@@ -233,7 +242,7 @@
 
     </section>
 
-    <section class="share-story">
+    <section id="share-story" class="share-story">
 
         <div class="container">
 
@@ -248,29 +257,41 @@
                     the Yellow Army's legacy.
                 </p>
 
-                <form action="#" method="POST" class="story-form">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, msg in messages %}
+                            <div class="alert alert-{{ category }} mt-3" role="alert">
+                                {{ msg }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <form action="{{ url_for('fan_zone') }}" method="POST" class="story-form text-start">
 
                     <div class="mb-3">
 
-                        <label class="form-label">
+                        <label for="fanName" class="form-label">
                             Your Name
                         </label>
 
-                        <input type="text" name="name" class="form-control" placeholder="Enter your name" required>
+                        <input type="text" id="fanName" name="name" maxlength="80" class="form-control" placeholder="Enter your name" required>
 
                     </div>
 
                     <div class="mb-3">
 
-                        <label class="form-label">
+                        <label for="fanMessage" class="form-label">
                             Your Message
                         </label>
 
-                        <textarea name="message" rows="5" class="form-control" placeholder="Share your CSK story..." required></textarea>
+                        <textarea id="fanMessage" name="message" rows="5" maxlength="500" class="form-control" placeholder="Share your CSK story..." required></textarea>
 
                     </div>
 
-                    <a href="mailto:charanepuri.teja@gmail.com" class="btn submit-story-btn">💛 Send Your Story</a>
+                    <div class="text-center">
+                        <button type="submit" class="btn submit-story-btn">💛 Send Your Story</button>
+                    </div>
 
                 </form>
 
